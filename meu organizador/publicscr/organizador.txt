@@ -1,0 +1,141 @@
+meu-organizador-demo/
+│
+├─ public/
+│   ├─ index.html
+│   ├─ manifest.json
+│   └─ icons/
+│       └─ icon-192.png (ícone minimalista 📚)
+│
+├─ src/
+│   ├─ App.js
+│   ├─ index.js
+│   ├─ components/
+│   │   ├─ Trabalho.js
+│   │   ├─ Estudos.js
+│   │   ├─ Chat.js
+│   │   └─ Configuracoes.js
+│   └─ styles/
+│       ├─ main.css
+│       └─ tema.js
+│
+├─ package.json
+└─ README.md
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Organizador</title>
+  <link rel="manifest" href="%PUBLIC_URL%/manifest.json">
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>
+{
+  "name": "Meu Organizador",
+  "short_name": "Organizador",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffe6f0",
+  "theme_color": "#d4a5ff",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import "./styles/main.css";
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App />);
+import React, { useState } from "react";
+import Trabalho from "./components/Trabalho";
+import Estudos from "./components/Estudos";
+import Chat from "./components/Chat";
+import Configuracoes from "./components/Configuracoes";
+import { cores } from "./styles/tema";
+
+function App() {
+  const [aba, setAba] = useState("Trabalho");
+  const [modoEscuro, setModoEscuro] = useState(false);
+
+  const temaAtual = modoEscuro ? cores.escuro : cores.claro;
+
+  return (
+    <div style={{ background: temaAtual.fundo, color: temaAtual.texto, minHeight: "100vh" }}>
+      <header style={{ padding: "1rem", textAlign: "center" }}>
+        <h1>Meu Organizador — Oii, Allana</h1>
+      </header>
+
+      <nav style={{ display: "flex", justifyContent: "space-around", marginBottom: "1rem" }}>
+        {["Trabalho", "Estudos", "Chat", "Configurações"].map((item) => (
+          <button key={item} onClick={() => setAba(item)}>{item}</button>
+        ))}
+      </nav>
+
+      <main style={{ padding: "0 1rem" }}>
+        {aba === "Trabalho" && <Trabalho />}
+        {aba === "Estudos" && <Estudos />}
+        {aba === "Chat" && <Chat />}
+        {aba === "Configurações" && <Configuracoes modoEscuro={modoEscuro} setModoEscuro={setModoEscuro} />}
+      </main>
+    </div>
+  );
+}
+
+export default App;
+import React from "react";
+
+export default function Trabalho() {
+  const tarefas = [
+    "Enviar relatório",
+    "Reunião às 15h",
+    "Responder e-mails"
+  ];
+
+  return (
+    <div>
+      <h2>Trabalho</h2>
+      <ul>
+        {tarefas.map((tarefa, i) => <li key={i}>{tarefa}</li>)}
+      </ul>
+    </div>
+  );
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 5px;
+  background-color: #d4a5ff;
+  color: #333;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #f6c1ff;
+}
+{
+  "name": "meu-organizador-demo",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build"
+  }
+}

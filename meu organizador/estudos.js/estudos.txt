@@ -1,0 +1,30 @@
+import React from "react";
+
+export default function Estudos() {
+  const materias = [
+    "Matemática - Prova na sexta",
+    "História - Leitura capítulo 3",
+    "Biologia - Exercícios da apostila"
+  ];
+
+  const provas = [
+    { nome: "Prova de Matemática", data: "20/09" },
+    { nome: "Prova de História", data: "22/09" }
+  ];
+
+  return (
+    <div>
+      <h2>Estudos</h2>
+
+      <h3>Matérias</h3>
+      <ul>
+        {materias.map((m, i) => <li key={i}>{m}</li>)}
+      </ul>
+
+      <h3>Provas</h3>
+      <ul>
+        {provas.map((p, i) => <li key={i}>{p.nome} - {p.data}</li>)}
+      </ul>
+    </div>
+  );
+}
